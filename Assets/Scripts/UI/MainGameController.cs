@@ -29,7 +29,7 @@ public class MainGameController : MonoBehaviour
     private void Update()
     {
         timer += Time.deltaTime;
-        if (timer > 5f)
+        if (timer > 15f)
         {
             _chasePlayer = !_chasePlayer;
             _boolEvent.RaiseEvent(_chasePlayer);
