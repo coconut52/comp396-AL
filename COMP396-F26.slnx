@@ -23,12 +23,16 @@
   <Project Path="UnityEngine.TestRunner.csproj" />
   <Project Path="Unity.Splines.csproj" />
   <Project Path="Unity.AppUI.Redux.csproj" />
+  <Project Path="Fusion.Unity.Editor.csproj" />
+  <Project Path="Fusion.Unity.csproj" />
   <Project Path="Unity.Behavior.csproj" />
   <Project Path="Unity.VisualScripting.Flow.Editor.csproj" />
   <Project Path="Unity.ProBuilder.Csg.csproj" />
   <Project Path="Unity.VisualStudio.Editor.csproj" />
   <Project Path="Unity.Behavior.Serialization.csproj" />
+  <Project Path="Fusion.Addons.Inspector.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Photon.Realtime.csproj" />
   <Project Path="Unity.Searcher.Editor.csproj" />
   <Project Path="Unity.ProBuilder.Editor.csproj" />
   <Project Path="UnityEditor.TestRunner.csproj" />
@@ -43,6 +47,7 @@
   <Project Path="Unity.PerformanceTesting.csproj" />
   <Project Path="Unity.InputSystem.ForUI.csproj" />
   <Project Path="Core.csproj" />
+  <Project Path="Unity.Multiplayer.Center.Editor.csproj" />
   <Project Path="TinyGiantStudio.BetterInspector.Editor.csproj" />
   <Project Path="Unity.TextMeshPro.csproj" />
   <Project Path="Unity.TextMeshPro.Editor.csproj" />
@@ -51,6 +56,7 @@
   <Project Path="Unity.Rider.Editor.csproj" />
   <Project Path="Unity.VisualScripting.State.csproj" />
   <Project Path="Unity.AI.Navigation.Updater.csproj" />
+  <Project Path="Unity.Multiplayer.Center.Common.csproj" />
   <Project Path="UnityEditor.UI.csproj" />
   <Project Path="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
@@ -109,6 +115,7 @@
   <Project Path="Unity.Collections.Tests.CoreCLR.PrivateJobNested.csproj" />
   <Project Path="Unity.PlasticSCM.Editor.Entities.csproj" />
   <Project Path="Unity.Collections.Tests.CoreCLR.ProtectedJobNested.csproj" />
+  <Project Path="Unity.Fusion.CodeGen.csproj" />
   <Project Path="Unity.Burst.csproj" />
   <Project Path="Unity.Rendering.LightTransport.Editor.csproj" />
   <Project Path="Unity.Collections.Editor.csproj" />
@@ -131,10 +138,12 @@
   <Project Path="UnityEngine.TestRunner.Player.csproj" />
   <Project Path="Unity.Splines.Player.csproj" />
   <Project Path="Unity.AppUI.Redux.Player.csproj" />
+  <Project Path="Fusion.Unity.Player.csproj" />
   <Project Path="Unity.Behavior.Player.csproj" />
   <Project Path="Unity.ProBuilder.Csg.Player.csproj" />
   <Project Path="Unity.Behavior.Serialization.Player.csproj" />
   <Project Path="Assembly-CSharp.Player.csproj" />
+  <Project Path="Photon.Realtime.Player.csproj" />
   <Project Path="Unity.VisualScripting.Core.Player.csproj" />
   <Project Path="Unity.UnifiedRayTracing.Runtime.Player.csproj" />
   <Project Path="Unity.Cinemachine.Player.csproj" />

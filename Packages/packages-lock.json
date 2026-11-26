@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.photonengine.fusion-inspector": {
+      "version": "https://github.com/Photon-Server/Photon-UPM.git#fusion/v2/fusion-inspector",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "151b98fdba4affd5d3ce7a9510740c5fbe0535c5"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.16",
       "depth": 0,
@@ -113,6 +120,14 @@
       "depth": 1,
       "source": "builtin",
       "dependencies": {}
+    },
+    "com.unity.multiplayer.center": {
+      "version": "2.1.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      }
     },
     "com.unity.nuget.mono-cecil": {
       "version": "1.11.6",
