@@ -4,6 +4,7 @@ using Unity.Cinemachine;
 
 public class MainGameController : MonoBehaviour
 {
+    [SerializeField] private GameObjectEventChannel _goEvent;
     [SerializeField] private BoolEventChannel _boolEvent;
     [SerializeField] private PlayerDataSO _playerData;
     [SerializeField] private TMP_Text _uiText;
@@ -11,6 +12,8 @@ public class MainGameController : MonoBehaviour
     [SerializeField] private GameObject _playerPrefab;
     [SerializeField] private GameObject _playerFollowCam;
     [SerializeField] private GameObject _mainCam;
+
+    [SerializeField] private AudioClip _dyingAudioClip;
 
     private float timer = 0f;
     private bool _chasePlayer = false;
@@ -24,6 +27,28 @@ public class MainGameController : MonoBehaviour
             TrackingTarget = playerBody.transform.GetChild(0).transform
         };
         Instantiate(_mainCam, Vector3.zero, Quaternion.identity);
+        _goEvent?.RaiseEvent(playerBody);
+        _goEvent.OnEventTypeRaised += DebugEventLog;
+    }
+    private void OnDisable()
+    {
+        _goEvent.OnEventTypeRaised -= DebugEventLog;
+    }
+
+    private void DebugEventLog(GameObject go, GameObjectEventType eventType)
+    {
+        switch (eventType)
+        {
+            case GameObjectEventType.Death:
+                AudioSource.PlayClipAtPoint(_dyingAudioClip, go.transform.position);
+                break;
+            case GameObjectEventType.SpawnParticle:
+                Debug.Log($"[GameObjectEventType] - {go.name} at {go.transform.position} on a event of {eventType}");
+                break;
+            case GameObjectEventType.None:
+            default:
+                break;
+        }
     }
 
     private void Update()
