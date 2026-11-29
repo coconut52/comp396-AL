@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Pool;
 
 public class Canon : MonoBehaviour
 {
@@ -13,7 +12,7 @@ public class Canon : MonoBehaviour
     private void Update()
     {
         // TODO: ObjectPool for Instantiation and reusability of objects AND cooldown for shooting.
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current?.leftButton.wasPressedThisFrame == true)
         {
             var canonBall = Instantiate(_canonBallPrefab, _spawnPoint.position, Quaternion.identity);
             canonBall.GetOrAddComponent<CanonBall>();

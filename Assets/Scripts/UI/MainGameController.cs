@@ -14,28 +14,40 @@ public class MainGameController : MonoBehaviour
     [SerializeField] private GameObject _mainCam;
 
     [SerializeField] private AudioClip _dyingAudioClip;
+    [SerializeField] private ParticleSystem _enemyHitParticle;
+
+    private GameObject _playerBody;
 
     private float timer = 0f;
     private bool _chasePlayer = false;
 
     private void OnEnable()
     {
-        GameObject playerBody =  Instantiate(_playerPrefab, Vector3.zero, Quaternion.identity);
+        _goEvent.OnEventTypeRaised += HandleGameObjectEvent;
+        if (_playerBody != null)
+        {
+            _goEvent.RaiseEvent(_playerBody);
+        }
+    }
+
+    private void Start()
+    {
+        // Every scene guard has subscribed in Awake before Start publishes the player.
+        Instantiate(_mainCam, Vector3.zero, Quaternion.identity);
+        _playerBody = Instantiate(_playerPrefab, Vector3.zero, Quaternion.identity);
         GameObject playerFollowCam =  Instantiate(_playerFollowCam, Vector3.zero, Quaternion.identity);
         playerFollowCam.GetComponent<CinemachineCamera>().Target = new CameraTarget
         {
-            TrackingTarget = playerBody.transform.GetChild(0).transform
+            TrackingTarget = _playerBody.transform.GetChild(0)
         };
-        Instantiate(_mainCam, Vector3.zero, Quaternion.identity);
-        _goEvent?.RaiseEvent(playerBody);
-        _goEvent.OnEventTypeRaised += DebugEventLog;
+        _goEvent.RaiseEvent(_playerBody);
     }
     private void OnDisable()
     {
-        _goEvent.OnEventTypeRaised -= DebugEventLog;
+        _goEvent.OnEventTypeRaised -= HandleGameObjectEvent;
     }
 
-    private void DebugEventLog(GameObject go, GameObjectEventType eventType)
+    private void HandleGameObjectEvent(GameObject go, GameObjectEventType eventType)
     {
         switch (eventType)
         {
@@ -44,6 +56,10 @@ public class MainGameController : MonoBehaviour
                 break;
             case GameObjectEventType.SpawnParticle:
                 Debug.Log($"[GameObjectEventType] - {go.name} at {go.transform.position} on a event of {eventType}");
+                if (_enemyHitParticle != null)
+                {
+                    Instantiate(_enemyHitParticle, go.transform.position, Quaternion.identity);
+                }
                 break;
             case GameObjectEventType.None:
             default:
@@ -57,7 +73,7 @@ public class MainGameController : MonoBehaviour
         if (timer > 15f)
         {
             _chasePlayer = !_chasePlayer;
-            _boolEvent.RaiseEvent(_chasePlayer);
+            _boolEvent?.RaiseEvent(_chasePlayer);
             UpdateUiText(_chasePlayer);
             timer = 0f;
         }
@@ -65,6 +81,9 @@ public class MainGameController : MonoBehaviour
 
     private void UpdateUiText(bool status)
     {
-        _uiText.text = _playerData.Status.ToString();
+        if (_uiText != null && _playerData != null)
+        {
+            _uiText.text = _playerData.Status.ToString();
+        }
     }
 }
