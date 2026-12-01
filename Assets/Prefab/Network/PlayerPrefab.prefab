@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 5943261427551989063}
   - component: {fileID: 1499941067533970367}
   - component: {fileID: 3871615429845909533}
+  - component: {fileID: 3485432334046832596}
   m_Layer: 0
   m_Name: PlayerPrefab
   m_TagString: Untagged
@@ -144,6 +145,7 @@ MonoBehaviour:
   NestedObjects: []
   NetworkedBehaviours:
   - {fileID: 3871615429845909533}
+  - {fileID: 3485432334046832596}
   ForceRemoteRenderTimeframe: 0
 --- !u!143 &1499941067533970367
 CharacterController:
@@ -189,3 +191,15 @@ MonoBehaviour:
   braking: 10
   maxSpeed: 2
   rotationSpeed: 15
+--- !u!114 &3485432334046832596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7612083485207288756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3e41b390d1969542973c3947b87f694, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::NetworkPlayer

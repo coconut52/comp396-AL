@@ -1,5 +1,7 @@
 using Fusion;
+using UnityEngine;
 
+[RequireComponent(typeof(NetworkCharacterController))]
 public class NetworkPlayer : NetworkBehaviour
 {
     private const float MoveSpeed = 5f;
